@@ -1,5 +1,4 @@
 
-# General Information
 ## Overview
 The concept library is a system for storing, managing, sharing, and documenting clinical code lists in health research. The specific goals of this work are:
 * Store code lists along with metadata that captures important information about quality, author, etc.
