@@ -8,9 +8,9 @@ The concept library is a system for storing, managing, sharing, and documenting 
 ## Access
 The Concept Library is currently available to users of the SAIL Databank. Log in using your SAIL credentials to the following sites:
  
-**External**: conceptlibrary.saildatabank.com
+**External**: [conceptlibrary.saildatabank.com](https://conceptlibrary.saildatabank.com)
 
 **Internal**: conceptlibrary.sail.ukserp.ac.uk (enter this address in your web browser inside the SAIL gateway).
 
-## Turorials
+## Tutorials
 
