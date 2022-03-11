@@ -4,5 +4,8 @@
 3. [Search and view concepts](https://github.com/SwanseaUniversityMedical/concept-library/wiki/Search-and-View-Concepts) 
 4. [Creating and editing concepts](https://github.com/SwanseaUniversityMedical/concept-library/wiki/Creating-and-Editing-Concepts)
 5. [API Client Access](https://github.com/SwanseaUniversityMedical/concept-library/wiki/API-Client-Access)
+6. [Connecting to the Concept Library API from R](https://github.com/SwanseaUniversityMedical/concept-library/wiki/Connecting-to-the-Concept-Library-API-from-R)
+7. [Phenotype.ID](https://github.com/SwanseaUniversityMedical/concept-library/wiki/Phenotype.ID)
+8. [Saving codes from the Concept Library into the SAIL DB2 database](https://github.com/SwanseaUniversityMedical/concept-library/wiki/Saving-codes-from-the-Concept-Library-into-the-SAIL-DB2-database)
 
 
