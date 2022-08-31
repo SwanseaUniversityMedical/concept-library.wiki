@@ -7,7 +7,6 @@ Phenotyping algorithms can be uploaded to the Concept Library using a combinatio
 The YAML file is used to record metadata fields capturing information about the algorithm, the data sources, controlled clinical terminologies and other information.
 
 ```
-phenotype_uuid: 5bqxGMaqvZFBhtEYb5mhZJ
 title: Anxiety
 publish: FALSE
 author:
@@ -56,7 +55,6 @@ concepts:
 
 ### Additional Phenotype metadata fields are available:
 
-**phenotype_uuid** (list of strings): Unique universal phenotype identifier, generated using the shortuuid [Python module](https://pypi.org/project/shortuuid/).  
 **agreement_date** (list of strings): DD/MM/YYYY date of Phenotype agreement  
 **valid_event_data_range** (list of strings): DD/MM/YYYY date range for events  
 **description** (string): Markdown text field providing a description of the Phenotype  
@@ -79,6 +77,9 @@ _ehr sources_: has the algorithm been evaluated across multiple EHR sources
 _clinical_:  
 _risk factors_: does the algorithm account for associated risk factors 
 
+### Deprecated fields:
+
+**phenotype_uuid** (list of strings): Unique universal phenotype identifier, generated using the shortuuid [Python module](https://pypi.org/project/shortuuid/).  
 ## Defining a concept
 
 With a csv file:
