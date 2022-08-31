@@ -147,8 +147,7 @@ library(ConceptLibraryClient)
 
 # Login
 client <- ConceptLibraryClient::connect_to_API(
-  user='ieuan.scanlon',
-  url='https://conceptlibrary.demo.saildatabank.com/'
+  user='[MyConceptLibraryUsername]'
 )
 
 # Download and save YAML file, result stores the Phenotypes definition
