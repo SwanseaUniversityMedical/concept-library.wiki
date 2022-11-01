@@ -11,15 +11,67 @@ We have written an R package client to the Concept Library API, which allows you
  <tr>
   <td>
 <pre lang=R>
-install.packages("devtools");
-library(devtools);
-<br /> 
-install_github("DSThayer/concept-library-client", subdir="ConceptLibraryClient");
+# Unload packages (if previous version of ConceptLibraryClient is loaded)
+lapply(names(sessionInfo()$otherPkgs), function(pkgs)
+  detach(
+    paste0('package:', pkgs),
+    character.only = T,
+    unload = T,
+    force = T
+  ))
+</br>
+# Delete current version if installed
+previous.version.installed <- require("ConceptLibraryClient")
+if (previous.version.installed) {
+  remove.packages("ConceptLibraryClient")
+}
+</br>
+# Install from github
+devtools::install_github('https://github.com/SwanseaUniversityMedical/ConceptLibraryClient')
+</br>
+# Load library
+library(ConceptLibraryClient)
 </pre>
 </td>
  </tr>
 </table>
-**Internal**: the package is available with other packages we have developed for SAIL users, in R:/r_packages/ConceptLibraryClient. Please run the install.r script to install the package and dependencies.
+
+_**Internal**: the package is available with other packages we have developed for SAIL users, in R:/r_packages/ConceptLibraryClient. Please run the install.r script to install the package and dependencies._
+
+## Getting phenotypes into data frames
+To bring content into R, first search the concept library for the phenotype you want and note its ID number. If you want to get a specific version of a phenotype, also note its version ID (if not specified, you will always get the latest version). Then use the commands below to retrieve phenotypes.
+
+<table>
+ <tr>
+  <th>Getting phenotypes</th>
+ </tr>
+ <tr>
+  <td>
+<pre lang=R>
+# Load library
+library(ConceptLibraryClient);
+<br />
+# Log in to the ConceptLibrary
+client <- ConceptLibraryClient::connect_to_API(
+  user='my-conceptlibrary-username',
+  url='https://phenotypes.healthdatagateway.org/'
+);
+<br /> 
+#Retrieve the latest version of a phenotype
+phenotype.details = ConceptLibraryClient::get_phenotype_detail('PH1', client);
+<br /> 
+#Get only the codelists of a phenotype
+phenotype.codelist = ConceptLibraryClient::get_phenotype_code_list('PH1', client);
+<br />  
+#Get a phenotype, explicitly specifying a particular version.
+phenotype.details.version = ConceptLibraryClient::get_phenotype_detail_by_version('PH1', '2', client);
+<br /> 
+#Get the codelists of a phenotype, explicitly specifying a particular version.
+phenotype.codelist.version = ConceptLibraryClient::get_phenotype_code_list_by_version('PH1', '2', client);
+</pre>
+</td>
+ </tr>
+</table>
 
 ## Getting concepts into data frames
 To bring content into R, first search the concept library for the concept you want and note its ID number. If you want to get a specific version of a concept, also note its version ID (if not specified, you will always get the latest version). Then use the commands below to retrieve concepts.
@@ -31,34 +83,26 @@ To bring content into R, first search the concept library for the concept you wa
  <tr>
   <td>
 <pre lang=R>
+# Load library
 library(ConceptLibraryClient);
-<br /> 
-#Retrieve the latest version of a concept. You will be prompted for a username and password
-copd_icd10 = ConceptLibraryClient::get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=141
+<br />
+# Log in to the ConceptLibrary
+client <- ConceptLibraryClient::connect_to_API(
+  user='my-conceptlibrary-username',
+  url='https://phenotypes.healthdatagateway.org/'
 );
 <br /> 
-#View the retrieved data frame
-copd_icd10;
+#Retrieve the latest version of a concept
+concept.details = ConceptLibraryClient::get_concept_detail('C714', client);
 <br /> 
-#Set your credentials so you don't have to log in for each command.
-credentials = create_auth();
+#Get only the codelist of a concept
+concept.codelist = ConceptLibraryClient::get_concept_code_list('C714', client);
 <br />  
 #Get a concept, explicitly specifying a particular version.
-copd_icd10_20200602 = get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=141,
-  version=392,
-  auth=credentials #Supply username and password
-);
+concept.details.version = ConceptLibraryClient::get_concept_detail_by_version('C714', '2567', client);
 <br /> 
-#Retrieve multiple concepts into a single data frame
-comorbidities_primary_care = get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=c(140,142,144),
-  auth=credentials
-);
+#Get the codelist of a concept, explicitly specifying a particular version.
+concept.codelist.version = ConceptLibraryClient::get_concept_code_list_by_version('C714', '2567', client);
 </pre>
 </td>
  </tr>
