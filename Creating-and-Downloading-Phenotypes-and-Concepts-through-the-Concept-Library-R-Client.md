@@ -158,7 +158,8 @@ library(ConceptLibraryClient)
 
 # Login
 client <- ConceptLibraryClient::connect_to_API(
-  user='[MyConceptLibraryUsername]'
+  user='[MyConceptLibraryUsername]',
+  url='https://phenotypes.healthdatagateway.org/'
 )
 
 # Download and save YAML file, result stores the Phenotypes definition
