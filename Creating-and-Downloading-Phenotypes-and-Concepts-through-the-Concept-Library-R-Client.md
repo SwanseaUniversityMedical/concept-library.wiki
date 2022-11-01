@@ -123,7 +123,8 @@ library(ConceptLibraryClient)
 
 # Login
 client <- ConceptLibraryClient::connect_to_API(
-  user='[MyConceptLibraryUsername]'
+  user='[MyConceptLibraryUsername]',
+  url='https://phenotypes.healthdatagateway.org/'
 )
 
 # Upload .yaml file, results stores the Phenotype and Concept objects (including uploaded IDs)
