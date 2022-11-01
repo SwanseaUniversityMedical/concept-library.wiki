@@ -89,7 +89,7 @@ With a csv file:
   - description_column (optional, string): The header of the column which stores the description,  
       if it is not present the package will look for a column similar to `description`
   - coding_system (string): The coding system contained in the concept (a list of valid  
-      coding systems is available [here](http://127.0.0.1:8000/reference-data/))
+      coding systems is available [here](https://conceptlibrary.saildatabank.com/reference-data/))
   - filepath (string): Location of the csv file, e.g. C:/myphenotype/myconcept.csv
 ```
 
@@ -98,7 +98,7 @@ By entering the codes as a list:
 - [concept name] (string): The name of the concept
   - type: inline
   - coding_system (string): The coding system contained in the concept (a list of valid 
-      coding systems is available [here](http://127.0.0.1:8000/reference-data/))
+      coding systems is available [here](https://conceptlibrary.saildatabank.com/reference-data/))
   - codes (list of strings): A list of codes that this concept should contain
 ```
 
