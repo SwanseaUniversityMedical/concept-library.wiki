@@ -6,7 +6,7 @@ Phenotyping algorithms can be uploaded to the Concept Library using a combinatio
 
 The YAML file is used to record metadata fields capturing information about the algorithm, the data sources, controlled clinical terminologies and other information.
 
-```
+```yaml
 title: Anxiety
 author:
 - Matthew J Carr
@@ -81,7 +81,7 @@ _risk factors_: does the algorithm account for associated risk factors
 ## Defining a concept
 
 With a csv file:
-```
+```yaml
 - [concept name] (string): The name of the concept
   - type: csv
   - code_column (optional, string): The header of the column which stores the code,  
@@ -94,7 +94,7 @@ With a csv file:
 ```
 
 By entering the codes as a list:
-```
+```yaml
 - [concept name] (string): The name of the concept
   - type: inline
   - coding_system (string): The coding system contained in the concept (a list of valid 
@@ -104,7 +104,7 @@ By entering the codes as a list:
 
 By referencing a concept that has been published on the Phenotype Library:
 
-```
+```yaml
 - [concept name] (string): The name of the concept
   - type: existing_concept
   - concept_id (string): The concept ID as displayed on the Phenotype Library, e.g. C123
@@ -114,7 +114,7 @@ By referencing a concept that has been published on the Phenotype Library:
 
 After defining the Phenotype, the file can be uploaded through the [Concept Library Client R Package](https://github.com/SwanseaUniversityMedical/ConceptLibraryClient):
 
-```
+```r
 # Install from github
 devtools::install_github('https://github.com/SwanseaUniversityMedical/ConceptLibraryClient')
 
@@ -137,7 +137,7 @@ results <- ConceptLibraryClient::upload_phenotype(
 ## Updating a phenotype after uploading
 After uploading, the file will be amended to include the phenotype and concept ids and version ids. This file can then be used to update the phenotype at a later date. After modifying the file, run the code:
 
-```
+```r
 # Update .yaml file, results stores the Phenotype and Concept objects (including uploaded IDs)
 results <- ConceptLibraryClient::update_phenotype(
   'C:/path/to/file.yaml',
@@ -149,7 +149,7 @@ results <- ConceptLibraryClient::update_phenotype(
 
 To download a YAML formatted definition file:
 
-```
+```r
 # Install from github
 devtools::install_github('https://github.com/SwanseaUniversityMedical/ConceptLibraryClient')
 
