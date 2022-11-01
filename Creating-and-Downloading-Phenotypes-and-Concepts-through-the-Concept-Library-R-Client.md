@@ -8,7 +8,6 @@ The YAML file is used to record metadata fields capturing information about the 
 
 ```
 title: Anxiety
-publish: FALSE
 author:
 - Matthew J Carr
 - Sarah Steeg
@@ -46,8 +45,7 @@ concepts:
 
 ### The required Phenotype metadata fields are:
 
-**title** (string): Phenotype (long) name  
-**publish** (bool): Whether to publish the phenotype and concepts immediately after uploading (publishing allows anyone to view your work)  
+**title** (string): Phenotype (long) name
 **type** (string): Type of phenotype (a list of valid Phenotype types is available [here](https://conceptlibrary.saildatabank.com/reference-data/))  
 **author** (list of strings): list of phenotype authors  
 **sex** (list of strings): list of sexes valid for the phenotype  
@@ -130,6 +128,17 @@ client <- ConceptLibraryClient::connect_to_API(
 
 # Upload .yaml file, results stores the Phenotype and Concept objects (including uploaded IDs)
 results <- ConceptLibraryClient::upload_phenotype(
+  'C:/path/to/file.yaml',
+  client
+)
+```
+
+## Updating a phenotype after uploading
+After uploading, the file will be amended to include the phenotype and concept ids and version ids. This file can then be used to update the phenotype at a later date. After modifying the file, run the code:
+
+```
+# Update .yaml file, results stores the Phenotype and Concept objects (including uploaded IDs)
+results <- ConceptLibraryClient::update_phenotype(
   'C:/path/to/file.yaml',
   client
 )
