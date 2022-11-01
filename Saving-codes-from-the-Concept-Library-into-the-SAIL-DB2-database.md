@@ -8,7 +8,7 @@ First, follow the steps listed in 06 Connecting to the Concept Library API from 
 
 The SAIL Analytical Services team provide an R library to allow easy connectivity to the SAIL DB2 gateway from R, and to allow common database tasks to be performed more easily.
 
-Install the library by running the following code:
+Install the library by running the following code (please modify the XX to the latest version stored on the R:/ drive):
 
 <table>
  <tr>
@@ -17,7 +17,7 @@ Install the library by running the following code:
  <tr>
   <td>
 <pre lang=R>
-source('R:/R_Packages/SAILDBUtils/install.r')</pre>
+source('R:/R_Packages/SAILDBUtils/install_XX.r')</pre>
 </td>
  </tr>
 </table>
@@ -35,37 +35,25 @@ library(SAILDBUtils);
 # Create a connection to the SAIL Database. You will be prompted for username/password
 db <- SAILDBUtils::SAILConnect();
 
-# Retrieve the latest version of a concept. You will be prompted for a username and password
-copd_icd10 = ConceptLibraryClient::get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=141
-);
+# Connect to the ConceptLibrary in SAIL
+client <- ConceptLibraryClient::connect_to_API(
+  public=FALSE, 
+  url="conceptlibrary.serp.ac.uk"
+)
+
+# Retrieve the codelist from the latest version of a concept. You will be prompted for a username and password
+my.codelist = ConceptLibraryClient::get_concept_code_list('C714', client);
 
 # View the retrieved data frame
-copd_icd10;
+my.codelist;
 
-# Set your credentials so you don't have to log in for each command.
-credentials = create_auth();
-
-# Get a concept, explicitly specifying a particular version.
-copd_icd10_20200602 = get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=141,
-  version=392,
-  auth=credentials #Supply username and password
-);
-
-# Retrieve multiple concepts into a single data frame
-comorbidities_primary_care = get_concept_codes(
-  url='https://conceptlibrary.saildatabank.com',
-  id=c(140,142,144),
-  auth=credentials
-);
+# Get a concept codelist, explicitly specifying a particular version.
+my.codelist.version = ConceptLibraryClient::get_concept_code_list_by_version('C714', '2567', client);
 
 # Save a dataframe to the database:
 SAILDBUtils::create_table_from_df(
     db_conn=db,
     output_table='sailw1234v.code_table',   # the name of the table you want to create should go here
-    df = copd_icd10_20200602                # the concept you wish to save to the database
+    df = my.codelist.version                # the concept you wish to save to the database
 )
 ```
