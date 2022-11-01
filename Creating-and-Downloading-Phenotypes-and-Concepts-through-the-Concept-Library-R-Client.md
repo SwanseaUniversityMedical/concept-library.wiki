@@ -45,7 +45,7 @@ concepts:
 
 ### The required Phenotype metadata fields are:
 
-**title** (string): Phenotype (long) name
+**title** (string): Phenotype (long) name  
 **type** (string): Type of phenotype (a list of valid Phenotype types is available [here](https://conceptlibrary.saildatabank.com/reference-data/))  
 **author** (list of strings): list of phenotype authors  
 **sex** (list of strings): list of sexes valid for the phenotype  
