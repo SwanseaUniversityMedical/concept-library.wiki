@@ -64,7 +64,7 @@ concepts:
 **tags** (list of ints): List of tag ids that are associated with this Phenotype (a list of valid tag ids is available [here](https://conceptlibrary.saildatabank.com/reference-data/))  
 **collections** (list of ints): List of collection ids that are associated with this Phenotype (a list of valid collection ids is available [here](https://conceptlibrary.saildatabank.com/reference-data/))  
 **data_sources** (list of ints): List of data source ids that the Phenotype sources information from (a list of valid data source ids is available [here](https://conceptlibrary.saildatabank.com/reference-data/)). The data sources available in the Phenotype Library have been sourced from [HDR Gateway](https://www.healthdatagateway.org/).  
-**validation** (list of strings): evidence of validation used as evidence of phenotype robustness - valid values:  
+**validation** (string): evidence of validation used as evidence of phenotype robustness, examples:  
 _prognostic_: the ability to replicate known prognostic associations  
 _aetiologic_: the ability to replicate known associations with risk factors  
 _genetic_: the abity to replicate associations with known regions or variants  
@@ -74,6 +74,9 @@ _cross-country_: has the algorithm been evaluated in a similar external healthca
 _ehr sources_: has the algorithm been evaluated across multiple EHR sources  
 _clinical_:  
 _risk factors_: does the algorithm account for associated risk factors 
+**group** (number): Group permitted access to this phenotype
+**group_access** (number): Type of access permitted to the group (No access/View/Edit)
+**world_access** (number): Type of access permitted to everyone else (No access/View)
 
 ### Deprecated fields:
 
