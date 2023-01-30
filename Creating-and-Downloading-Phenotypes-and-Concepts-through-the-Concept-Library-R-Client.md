@@ -73,10 +73,10 @@ _casenote review_: has the algorithm been validated through manual review of cli
 _cross-country_: has the algorithm been evaluated in a similar external healthcare system  
 _ehr sources_: has the algorithm been evaluated across multiple EHR sources  
 _clinical_:  
-_risk factors_: does the algorithm account for associated risk factors 
-**group** (number): Group permitted access to this phenotype
-**group_access** (number): Type of access permitted to the group (No access/View/Edit)
-**world_access** (number): Type of access permitted to everyone else (No access/View)
+_risk factors_: does the algorithm account for associated risk factors  
+**group** (number): Group permitted access to this phenotype  
+**group_access** (number): Type of access permitted to the group (No access/View/Edit)  
+**world_access** (number): Type of access permitted to everyone else (No access/View)  
 
 ### Deprecated fields:
 
