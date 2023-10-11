@@ -1,4 +1,4 @@
-# 1. Searching and Creating Phenotypes on the Website
+# 1. Searching and Creating Phenotypes
 
 #### What are Phenotypes?  
 A Phenotype is an observable and measurable piece of information that is relevant to health or healthcare. For example, it can be a disease (e.g. type 2 diabetes), a blood pressure measurement, a blood sugar value or a prescription of antibiotics.
@@ -7,17 +7,18 @@ Phenotyping algorithms are special tools that enable researchers to extract Phen
 
 ## 1.1. Searching Phenotypes
 
-#### Accessing the search page
-Users can access the search page via the navigation bar - this can be accessed by selecting the "Phenotypes" button.
+The search page is available [here](https://conceptlibrary.saildatabank.com/phenotypes/)
 
-You can start searching phenotypes [here](https://conceptlibrary.saildatabank.com/phenotypes/)
+#### Accessing the search page  
+Users can access the search page via the nagivation bar, either through using the search interface or clicking the "Phenotypes" option.
 
 ## 1.2. Creating Phenotypes
 
-#### Accessing the creation pages  
-Users can access the creation page via the search page - this can be accessed by selecting the “Phenotypes“ button seen in the navigation bar. To begin working on a Phenotype users must click the link within the “Create a Phenotype“ card. 
+The creation pages are available [here](https://conceptlibrary.saildatabank.com/create/)
 
-You can start creating phenotypes [here](https://conceptlibrary.saildatabank.com/create/)
+#### Accessing the creation pages  
+Users can access the creation page via the search page - this can be accessed by selecting the “Phenotypes“ button seen in the navigation bar. To begin working on a Phenotype users must click the link within the “Create a Phenotype“ card.
 
 #### Documentation
-We have extensive documentation on how to create a phenotype [here](https://conceptlibrary.saildatabank.com/documentation/clinical-coded-phenotype-docs)
+
+We have extensive documentation on how to use the create interface, please view it [here](https://conceptlibrary.saildatabank.com/documentation/clinical-coded-phenotype-docs)
