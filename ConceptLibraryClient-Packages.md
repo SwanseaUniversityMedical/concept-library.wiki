@@ -53,7 +53,7 @@ client = Client(public=False)
 result = client.phenotypes.create('./path/to/file/my-phenotype.yaml')
 
 # Update a phenotype
-result = client.phenotypes.create('./path/to/file/my-phenotype.yaml')
+result = client.phenotypes.update('./path/to/file/my-phenotype.yaml')
 ```
 
 In R:
@@ -67,5 +67,5 @@ client = ConceptLibraryClient::Connection$new(public=FALSE)
 result = client$phenotypes$create('./path/to/file/my-phenotype.yaml')
 
 # Update a phenotype
-result = client$phenotypes$create('./path/to/file/my-phenotype.yaml')
+result = client$phenotypes$update('./path/to/file/my-phenotype.yaml')
 ```
